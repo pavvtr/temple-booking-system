@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darshan — Temple Visit Booking</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark">卍</span>
+        <div>
+          <h1>Darshan</h1>
+          <p class="tagline">Temple visit booking</p>
+        </div>
+      </div>
+      <nav class="tabs">
+        <button class="tab-btn active" data-view="events">Temples</button>
+        <button class="tab-btn" data-view="bookings">My Bookings</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===== EVENTS VIEW ===== -->
+    <section id="view-events" class="view active">
+      <div class="section-head">
+        <h2>Select a temple</h2>
+        <input id="event-search" type="text" placeholder="Search by name or city…" />
+      </div>
+      <div id="events-list" class="card-grid"></div>
+    </section>
+
+    <!-- ===== EVENT DETAIL / BOOKING VIEW ===== -->
+    <section id="view-detail" class="view">
+      <button class="back-link" data-back="events">&larr; Back to temples</button>
+      <div id="event-detail"></div>
+
+      <form id="booking-form" class="booking-form">
+        <h3>Book your visit</h3>
+
+        <div class="field">
+          <label>Date</label>
+          <select id="date-select" required></select>
+        </div>
+
+        <div class="field">
+          <label>Session</label>
+          <select id="session-select" required></select>
+          <p id="session-note" class="hint"></p>
+        </div>
+
+        <div class="field">
+          <label>Visitor name</label>
+          <input id="visitor-name" type="text" placeholder="Full name" required />
+        </div>
+
+        <div class="field">
+          <label>Contact number</label>
+          <input id="visitor-contact" type="tel" placeholder="10-digit mobile number" required />
+        </div>
+
+        <div class="field">
+          <label>Number of visitors</label>
+          <input id="visitor-count" type="number" min="1" value="1" required />
+        </div>
+
+        <div id="form-message" class="form-message"></div>
+
+        <button type="submit" class="btn-primary">Confirm Booking</button>
+      </form>
+    </section>
+
+    <!-- ===== BOOKINGS LIST VIEW ===== -->
+    <section id="view-bookings" class="view">
+      <div class="section-head">
+        <h2>My bookings</h2>
+      </div>
+      <div id="bookings-list" class="booking-list"></div>
+    </section>
+
+    <!-- ===== BOOKING DETAIL VIEW ===== -->
+    <section id="view-booking-detail" class="view">
+      <button class="back-link" data-back="bookings">&larr; Back to bookings</button>
+      <div id="booking-detail"></div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
